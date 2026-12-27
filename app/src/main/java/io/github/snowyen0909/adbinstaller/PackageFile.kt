@@ -1,6 +1,8 @@
 package io.github.snowyen0909.adbinstaller
 
 import android.content.Context
+import android.content.pm.PackageInfo
+import android.graphics.drawable.Drawable
 import android.net.Uri
 import android.os.Build
 import android.provider.OpenableColumns
@@ -21,6 +23,10 @@ class PackageFile private constructor(
     var packageName: String? = null; private set
     var versionName: String? = null; private set
     var installedVersion: String? = null; private set
+    var isDowngrade = false; private set
+    var icon: Drawable? = null; private set
+    val size: Long get() = file.length()
+    val splitCount: Int get() = splits?.size ?: 1
 
     fun <T> withParts(block: (List<Part>) -> T): T {
         val names = splits ?: return block(listOf(Part("0.apk", file.length()) { file.inputStream() }))
@@ -44,9 +50,10 @@ class PackageFile private constructor(
             packageName = info.packageName
             versionName = info.versionName
             label = app.loadLabel(pm).toString()
-            installedVersion = try {
-                pm.getPackageInfo(info.packageName, 0).versionName
-            } catch (_: Exception) { null }
+            icon = runCatching { app.loadIcon(pm) }.getOrNull()
+            val current = runCatching { pm.getPackageInfo(info.packageName, 0) }.getOrNull()
+            installedVersion = current?.let { it.versionName ?: "?" }
+            isDowngrade = current != null && code(info) < code(current)
         }
         if (splits == null) return inspect(file)
         // 主 APK 是唯一能單獨解析的，逐一嘗試非 config 的檔案
@@ -61,6 +68,10 @@ class PackageFile private constructor(
             }
         } finally { tmp.delete() }
     }
+
+    @Suppress("DEPRECATION")
+    private fun code(info: PackageInfo): Long =
+        if (Build.VERSION.SDK_INT >= 28) info.longVersionCode else info.versionCode.toLong()
 
     companion object {
         fun load(context: Context, uri: Uri): PackageFile {
