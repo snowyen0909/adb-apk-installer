@@ -36,7 +36,7 @@ fun InstallerScreen(state: UiState, actions: Actions) {
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("ADB 安裝器", fontWeight = FontWeight.SemiBold) },
+                title = { Text("ADB 安裝器", Modifier.padding(start = 4.dp), fontWeight = FontWeight.SemiBold) },
                 actions = {
                     IconButton(onClick = { showOptions = true }) {
                         Icon(painterResource(R.drawable.ic_tune), contentDescription = "安裝選項")
@@ -198,8 +198,8 @@ private fun ItemRow(item: Item, state: UiState, actions: Actions) {
         if (status is Status.Installing) {
             Spacer(Modifier.height(10.dp))
             // 傳完檔案後系統還要驗證與最佳化，這段沒有進度可回報
-            if (status.progress < 1f) LinearProgressIndicator({ status.progress }, Modifier.fillMaxWidth())
-            else LinearProgressIndicator(Modifier.fillMaxWidth())
+            if (status.progress < 1f) LinearProgressIndicator({ status.progress }, Modifier.fillMaxWidth(), trackColor = colors.surfaceVariant)
+            else LinearProgressIndicator(Modifier.fillMaxWidth(), trackColor = colors.surfaceVariant)
         }
         if (status == Status.Waiting) {
             if (item.isDowngrade && !state.allowDowngrade) Note("比已安裝的版本舊，需在安裝選項開啟「允許降版」")
@@ -264,6 +264,7 @@ private fun InstallBar(state: UiState, actions: Actions) {
         Button(
             onClick = actions::install,
             enabled = !state.installing && state.connection == Connection.Ready && state.waiting > 0,
+            colors = ButtonDefaults.buttonColors(disabledContentColor = MaterialTheme.colorScheme.onSurfaceVariant),
             modifier = Modifier.navigationBarsPadding().padding(horizontal = Gutter, vertical = 12.dp)
                 .fillMaxWidth().heightIn(min = 56.dp),
         ) { Text(label, style = MaterialTheme.typography.titleMedium) }

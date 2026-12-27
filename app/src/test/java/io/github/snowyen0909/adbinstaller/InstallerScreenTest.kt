@@ -1,10 +1,10 @@
 package io.github.snowyen0909.adbinstaller
 
 import android.graphics.Bitmap
+import android.graphics.Canvas
 import androidx.activity.ComponentActivity
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import org.junit.Assert.assertEquals
@@ -31,12 +31,12 @@ class InstallerScreenTest {
 
     private fun show(name: String, dark: Boolean = false, content: @Composable () -> Unit) {
         rule.setContent { AppTheme(dark) { Surface { content() } } }
-        rule.mainClock.autoAdvance = false
-        rule.mainClock.advanceTimeBy(600)
+        rule.waitForIdle()
+        val view = rule.activity.window.decorView
+        val bitmap = Bitmap.createBitmap(view.width, view.height, Bitmap.Config.ARGB_8888)
+        rule.runOnUiThread { view.draw(Canvas(bitmap)) }
         val file = File("build/screens/$name.png").apply { parentFile?.mkdirs() }
-        file.outputStream().use {
-            rule.onRoot().captureToImage().asAndroidBitmap().compress(Bitmap.CompressFormat.PNG, 100, it)
-        }
+        file.outputStream().use { bitmap.compress(Bitmap.CompressFormat.PNG, 100, it) }
     }
 
     @Test fun setup() {

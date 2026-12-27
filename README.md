@@ -2,12 +2,19 @@
 
 在 Android 手機上，透過 [Shizuku](https://shizuku.rikka.app/) 以 adb（shell）權限安裝 APK，不需要 root。
 
+<p>
+  <img src="docs/setup.png" width="200" alt="連線步驟">
+  <img src="docs/ready.png" width="200" alt="安裝清單">
+  <img src="docs/installing-dark.png" width="200" alt="深色模式安裝中">
+</p>
+
 ## 功能
 
 - 支援 `.apk`、`.apks`、`.xapk`、`.apkm`，可一次選多個
 - 自動挑選符合手機 CPU 與螢幕密度的 split APK
 - 可從檔案管理員直接開啟或分享 APK 給本 App
-- 安裝前一律顯示名稱、套件與版本，確認後才安裝
+- 檔案會先排進清單，顯示名稱、套件與版本變化，按下安裝才會動作
+- 顯示安裝進度，支援深色模式
 - 常見安裝錯誤附中文說明
 
 ## 使用方式
@@ -15,8 +22,8 @@
 需要 Android 8 以上；免電腦啟動 Shizuku 需要 Android 11 以上。
 
 1. 安裝 Shizuku，依它的說明用「無線偵錯」配對並啟動。
-2. 開啟本 App，按「授權」。
-3. 按「選擇安裝檔」，確認後安裝。
+2. 開啟本 App，照畫面上的步驟完成授權。
+3. 按「選擇安裝檔」，確認清單後按「安裝」。
 
 手機重新開機後，通常要再啟動一次 Shizuku。
 
