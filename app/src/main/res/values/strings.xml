@@ -1,0 +1,18 @@
+<resources>
+    <string name="app_name">ADB 安裝器</string>
+    <string name="need_shizuku">需要先安裝 Shizuku，才能取得 adb 權限</string>
+    <string name="start_shizuku">Shizuku 尚未啟動，請開啟後用「無線偵錯」啟動</string>
+    <string name="old_shizuku">Shizuku 版本太舊，請先更新</string>
+    <string name="need_permission">Shizuku 已啟動，請授權給本 App</string>
+    <string name="connecting">正在連線到 Shizuku…</string>
+    <string name="ready">已就緒（%1$s 權限）</string>
+    <string name="get_shizuku">取得 Shizuku</string>
+    <string name="open_shizuku">開啟 Shizuku</string>
+    <string name="grant">授權</string>
+    <string name="pick">選擇安裝檔</string>
+    <string name="formats">支援 .apk、.apks、.xapk、.apkm，可一次選多個</string>
+    <string name="downgrade">允許降版</string>
+    <string name="test">允許測試版</string>
+    <string name="install">安裝</string>
+    <string name="confirm_title">安裝這 %1$d 個 App？</string>
+</resources>
