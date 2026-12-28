@@ -1,4 +1,8 @@
-# ADB 安裝器
+<img src="docs/icon.png" width="96" alt="側門圖示">
+
+# 側門
+
+前門管得嚴，就走側門。
 
 在 Android 手機上，透過 [Shizuku](https://shizuku.rikka.app/) 以 adb（shell）權限安裝 APK，不需要 root。
 

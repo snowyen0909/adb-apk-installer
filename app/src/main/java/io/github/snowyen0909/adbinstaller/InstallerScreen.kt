@@ -36,7 +36,7 @@ fun InstallerScreen(state: UiState, actions: Actions) {
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("ADB 安裝器", Modifier.padding(start = 4.dp), fontWeight = FontWeight.SemiBold) },
+                title = { Text("側門", Modifier.padding(start = 4.dp), fontWeight = FontWeight.SemiBold) },
                 actions = {
                     IconButton(onClick = { showOptions = true }) {
                         Icon(painterResource(R.drawable.ic_tune), contentDescription = "安裝選項")
@@ -91,7 +91,7 @@ private fun ConnectionPanel(state: UiState, actions: Actions) {
                 if (state.connection == Connection.Outdated) "更新 Shizuku" else "取得 Shizuku", null, actions)
             Step(2, "啟動 Shizuku", current, "在 Shizuku 裡選「透過無線偵錯啟動」。手機重新開機後要再做一次。",
                 "開啟 Shizuku", null, actions)
-            Step(3, "授權給 ADB 安裝器", current,
+            Step(3, "授權給側門", current,
                 if (state.connection == Connection.Connecting) "正在連線…" else "允許後就能開始安裝",
                 if (state.connection == Connection.Connecting) "重新連線" else "授權", state.connectionError, actions)
         }

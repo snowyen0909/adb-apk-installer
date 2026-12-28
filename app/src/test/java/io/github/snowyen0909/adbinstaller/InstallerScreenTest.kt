@@ -74,4 +74,13 @@ class InstallerScreenTest {
     }
 
     @Test fun options() = show("7-options") { OptionsContent(UiState(allowTest = true), object : Actions {}) }
+
+    @Test fun launcherIcon() {
+        val icon = rule.activity.getDrawable(R.mipmap.ic_launcher)!!
+        val bitmap = Bitmap.createBitmap(432, 432, Bitmap.Config.ARGB_8888)
+        icon.setBounds(0, 0, 432, 432)
+        icon.draw(Canvas(bitmap))
+        val file = File("build/screens/8-icon.png").apply { parentFile?.mkdirs() }
+        file.outputStream().use { bitmap.compress(Bitmap.CompressFormat.PNG, 100, it) }
+    }
 }
